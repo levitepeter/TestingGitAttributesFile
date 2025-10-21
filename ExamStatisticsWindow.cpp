@@ -19,6 +19,9 @@ ExamStatisticsWindow::ExamStatisticsWindow(StatisticsList &list,
   minLine = new QLineEdit;
   minLine->setReadOnly(true);
 
+  QLabel *sd = new QLabel("SD:");
+
+
   QWidget *statsWidget = new QWidget(this);
   QVBoxLayout *statsLayout = new QVBoxLayout;
   statsLayout->addWidget(averageGrade);
@@ -28,6 +31,7 @@ ExamStatisticsWindow::ExamStatisticsWindow(StatisticsList &list,
   statsLayout->addWidget(minGrade);
   statsLayout->addWidget(minLine);
   statsWidget->setLayout(statsLayout);
+  statsLayout->addWidget(sd);
 
   averageLine->setText(QString::number(list.GetAverage()));
   maxLine->setText(QString::number(list.GetMaxGrade()));
